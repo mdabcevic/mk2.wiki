@@ -41,7 +41,8 @@ And enables staff to:
 > Free 14-day trial. No credit card required.
 
 ---
-#### 🧠 SWOT Analysis
+
+### 🧠 SWOT Analysis
 
 <table>
   <thead>
