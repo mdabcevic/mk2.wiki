@@ -16,7 +16,18 @@ Welcome to the mk2 wiki!
 | 🗺️ Roadmap                                              | Planned features and release goals                       |
 |                                                                                                                                      |                                                          |
 
+---
 
+### 🧭 About the Project
+
+The platform allows guests to:
+* Scan a QR code to view the menu.
+* Place orders without logging in.
+* Call staff or request the bill via phone.
+
+And enables staff to:
+* Manage tables, orders, and notifications.
+* Track business performance with real-time updates.
 
 
 
