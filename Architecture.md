@@ -1,11 +1,13 @@
 This page provides a high-level overview of the technical architecture behind the QR Restaurant System, covering backend, frontend, infrastructure, and communication layers.
 
+## Overview
+
 ![image](https://github.com/user-attachments/assets/8db40134-246d-42dd-b78a-fd0d62499f79)
 
 
 ---
 
-#### **Frontend**
+## **Frontend**
 
 The frontend is built using **React** with **Vite** as the modern, fast build tool. It serves two user interfaces:
 - A **mobile-first guest interface**, accessed via QR code scanning without the need to log in.
@@ -16,7 +18,7 @@ During development, project was structured into public and protected routes.
 Common visuals are structures as components for reusability, and additional assets (icons, pictures) are placed into a dedicated folder.
 For separating different environments (local, docker testing, production), VITE variables were used.
 
-##### Frontend Dependencies
+### Frontend Dependencies
 * **Tailwind**: css stilization of components and screens
 * **i18n**: language translations
 * **Nivo components**: analytic components (heatmaps, barcharts, line graphs...)
@@ -27,7 +29,7 @@ For separating different environments (local, docker testing, production), VITE 
 
 ---
 
-#### **Backend**
+## **Backend**
 
 The backend is developed in **ASP.NET Core (.NET 9)**, exposing a set of **RESTful APIs**, in addition to SignalR Hub per place. 
 It handles core business logic including:
@@ -38,7 +40,7 @@ It handles core business logic including:
 - Analytic calculation
 - Backoffice management of entities (employees, menu, products, tables...)
 
-##### Backend dependencies
+### Backend Dependencies
 - **ASP.NET Core 9** – Web API Framework used to expose features to the frontend.
 - **Entity Framework Core 9** – ORM used for code-first approach of adjusting database, as well as communication with Postgres instances.
 - **Npgsql** – PostgreSQL Provider for EF
@@ -52,7 +54,7 @@ It handles core business logic including:
 
 
 
-##### Controllers
+### Controllers
 The API is stateless and well-structured for potential expansion into a microservices architecture.
 Controllers are minimal and only receive requests and forward them to dedicated services for further processing.
 Each Controller and its endpoints have proper  `[Authorize]` attributes that instantly reject resources with insufficient roles and permissions.
@@ -63,7 +65,7 @@ Controllers are based mostly on database entities, with addition of:
 
 In addition, there are custom global middleware that map appropriate codes to service responses based on success or exception.
 
-#### Services
+### Services
 Each data entity has its own service - orders, tables, places, etc. with addition of support tables such as:
 - guest sessions and group sessions (for binding "anonymous" guests to tables in real time)
 - validation service (business and cross entity concerns):
@@ -78,7 +80,7 @@ Services map given models from database into appropriate DTOs for controllers vi
 
 All requests that fail validation or business checks throw self-explanatory exception that is forwarded to exception handling middlewares that handle client messages and appropriate logging.
 
-#### Repositories
+### Repositories
 Each database entity has a corresponding model with navigation properties configured.
 Annotation is done with attributes from which EF creates database schema.
 There is a Generic repository that implements basic features, such as add, delete, update and getall.
@@ -88,7 +90,7 @@ Custom reads and joins is encouraged to be done with custom repositories that in
 Outside of "onion" architecture, there are additional utility classessuch as for SignalR Hub communication.
 ---
 
-#### **Database**
+## **Database**
 
 The application uses **PostgreSQL** as the primary data store. It's accessed through **Entity Framework Core (EF Core)**, enabling strong typing and LINQ-based querying in the service layer. The schema includes models like `Tables`, `Orders`, `Staff`, `Guests`, and more, designed to reflect real-world relationships in the restaurant domain.
 Database has appropriate role-based access and follows normalization rules to a degree.
@@ -99,7 +101,7 @@ Database has appropriate role-based access and follows normalization rules to a 
 
 ---
 
-#### **Cache & Realtime Communication**
+## **Cache & Realtime Communication**
 
 **Redis** is used as a lightweight in-memory cache and pub/sub mechanism for semi-permanent data (notifications in this case). 
 It plays a central role in:
@@ -110,7 +112,7 @@ It plays a central role in:
 
 ---
 
-#### **CI/CD**
+## **CI/CD**
 
 The project uses **GitHub Actions** to automate continuous integration and deployment tasks:
 
@@ -121,9 +123,7 @@ The project uses **GitHub Actions** to automate continuous integration and deplo
 
 These pipelines ensures that every code change is tested, reviewable, and deployable with minimal friction.
 
----
-
-#### **Deployment**
+### **Deployment**
 
 Local and Test Deployments are handled using **Docker Compose**, which orchestrates the frontend, backend, PostgreSQL, and Redis services. 
 This setup:
