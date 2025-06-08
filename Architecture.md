@@ -87,12 +87,17 @@ There is a Generic repository that implements basic features, such as add, delet
 Custom reads and joins is encouraged to be done with custom repositories that inherit from main one.
 
 ### Utility and etc.
-Outside of "onion" architecture, there are additional utility classessuch as for SignalR Hub communication.
+Outside of "onion" architecture, there are additional utility classes such as for SignalR Hub communication.
+In addition, there are multiple custom exception types, result types etc.
+
 ---
 
 ## **Database**
 
-The application uses **PostgreSQL** as the primary data store. It's accessed through **Entity Framework Core (EF Core)**, enabling strong typing and LINQ-based querying in the service layer. The schema includes models like `Tables`, `Orders`, `Staff`, `Guests`, and more, designed to reflect real-world relationships in the restaurant domain.
+The application uses **PostgreSQL** as the primary data store. It's accessed through **Entity Framework Core (EF Core)**, enabling strong typing and LINQ-based querying in the service layer. 
+
+The schema includes models like `Tables`, `Orders`, `Staff`, `Guests`, and more, designed to reflect real-world relationships in the restaurant domain.
+
 Database has appropriate role-based access and follows normalization rules to a degree.
 
 
