@@ -58,3 +58,10 @@ Migrations to production database are applied in similar manner but via GitHub A
 
 ## OWASP ZAP
 DAST tool used in GitHub Actions CI/CD pipeline that performs a spiderweb crawl over the exposed API in attempt to find vulnerabilities.
+
+## Scalar UI
+Alternative to SwaggerUI for auto-documenting API as well as testing it locally.
+
+https://github.com/user-attachments/assets/cfda0d12-c6de-4af5-a6b4-fa557ec9e5d1
+
+
