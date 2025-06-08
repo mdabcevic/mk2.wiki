@@ -38,6 +38,18 @@ It handles core business logic including:
 - Analytic calculation
 - Backoffice management of entities (employees, menu, products, tables...)
 
+##### Backend dependencies
+- **ASP.NET Core 9** – Web API Framework used to expose features to the frontend.
+- **Entity Framework Core 9** – ORM used for code-first approach of adjusting database, as well as communication with Postgres instances.
+- **Npgsql** – PostgreSQL Provider for EF
+- **AutoMapper** – DTO/entity mapping (Remark: about to be replaced with hand-written mappings.)
+- **BCrypt.Net** – Password hashing
+- **JWT + Microsoft.IdentityModel.Tokens** – Authentication (Custom roles and checking process was implemented)
+- **SignalR Core** – Real-time commumincations via Hub per each place, mostly for notifications about guest interactions.
+- **Redis (via StackExchange.Redis)** – Pub/Sub, caching the notifications per each table in case of retrospective fetching.
+- **Serilog + Sinks** – Structured logging to console only for now (Remark: Will be forwarded to ELK stack for detections and alerts)
+- **ScalarUI** – alternative to SwaggerUI and Swashbuckle for autodocumenting and testing the endpoints.
+
 
 
 ##### Controllers
@@ -73,12 +85,13 @@ There is a Generic repository that implements basic features, such as add, delet
 Custom reads and joins is encouraged to be done with custom repositories that inherit from main one.
 
 ### Utility and etc.
-Outside of "onion" architecture, there are additional classes for SignalR Hub communication.
+Outside of "onion" architecture, there are additional utility classessuch as for SignalR Hub communication.
 ---
 
 #### **Database**
 
 The application uses **PostgreSQL** as the primary data store. It's accessed through **Entity Framework Core (EF Core)**, enabling strong typing and LINQ-based querying in the service layer. The schema includes models like `Tables`, `Orders`, `Staff`, `Guests`, and more, designed to reflect real-world relationships in the restaurant domain.
+Database has appropriate role-based access and follows normalization rules to a degree.
 
 
 ![Untitled (1)](https://github.com/user-attachments/assets/9299feb1-07c7-42c5-8029-df5a340d2de6)
@@ -93,6 +106,7 @@ It plays a central role in:
 - Managing pending table notifications (e.g. "Call waiter")
 - Enabling real-time staff alerts via **SignalR**, so staff instantly receive guest requests without polling
 - Currently, notifications are saved as hashset per each table, which allows efficient fetching and altering of entries.
+- This is the only component stored outside of Azure stack (currently on Upstash) for financial reasons.
 
 ---
 
@@ -101,25 +115,27 @@ It plays a central role in:
 The project uses **GitHub Actions** to automate continuous integration and deployment tasks:
 
 - Build validation and test execution on every commit
-- Docker image builds and push to container registry
-- Linting, SonarCloud analysis, and smoke tests
+- Docker image builds and push to container registry (on MR)
+- Linting, SonarCloud analysis, and testing deploy
+- Migration and Deploy to Azure (on MR)
 
-This pipeline ensures that every code change is tested, reviewable, and deployable with minimal friction.
+These pipelines ensures that every code change is tested, reviewable, and deployable with minimal friction.
 
 ---
 
 #### **Deployment**
 
-Local Deployment is handled using **Docker Compose**, which orchestrates the frontend, backend, PostgreSQL, and Redis services. This setup:
+Local and Test Deployments are handled using **Docker Compose**, which orchestrates the frontend, backend, PostgreSQL, and Redis services. 
+This setup:
 
-- Supports both local development and production deployment
+- Supports both local development and GitHub deployment
 - Ensures consistency across environments
 - Makes onboarding new developers simple by providing a reproducible infrastructure
 
 ![image](https://github.com/user-attachments/assets/ac1a686a-4176-4faf-9efc-34e22530fee8)
 
 
-In Production, we use dedicated GitHub action that applies migrations to database and deploys both frontend and backend containers from repository to Azure container services.
+In Production, we use dedicated GitHub action that applies migrations to database and deploys both frontend and backend containers from private GitHub image repository to Azure container services.
 
 ![image](https://github.com/user-attachments/assets/2041c5bf-6a82-4194-82bb-d326e5bf12e9)
 
