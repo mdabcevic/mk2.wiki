@@ -42,13 +42,25 @@ And enables staff to:
 
 ---
 
+### ⚖️ Core Concepts (Technical + Strategic)
+
+
+|Concept|Description|
+|---|---|
+|**Multi-tenancy**|Each business is isolated. Staff, tables, and data are scoped per place.|
+|**Guest Session**|JWT-linked table session. Temporary identity with limited access.|
+|**Table Salt**|Rotating QR-safe token (GUID) uniquely tied to a table. Prevents stale access.|
+|**ServiceResult**|Uniform response wrapper for logic without exceptions. Easier to test and map.|
+|**Redis Pub/Sub**|Backbone for reactive updates: orders, table status, notifications.|
+|**SignalR**|Real-time communication from backend → staff UI. Connected via Redis.|
+|**EF Core + Enums**|PostgreSQL enum support for clean model definition and validation.|
+
 
 ---
 
 ### 💪 What Sets Us Apart
 
 - 🇭🇷 **Local-first** (Croatian interface, support, pricing)
-- 💸 **No transaction fees** — flat monthly pricing
 - 📊 **Real-time insight** into table turnover and popular menu items
 - 🧩 **Modular architecture** ready for scaling across chains or regions
 
