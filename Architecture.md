@@ -10,7 +10,11 @@ This page provides a high-level overview of the technical architecture behind th
 The frontend is built using **React** with **Vite** as the modern, fast build tool. It serves two user interfaces:
 - A **mobile-first guest interface**, accessed via QR code scanning without the need to log in.
 - A **desktop-optimized staff dashboard**, used by waiters and managers to monitor table status, manage orders, and receive notifications in real time.
-- Analytic is based on Nivo components, where data is fetched from corresponding API on backend.
+- An admin-only view for performance analytics per place, as well as backoffice actions (employee accounts, menu, products, discounts, table layout)
+
+During development, project was structured into public and protected routes.
+Common visuals are structures as components for reusability, and additional assets (icons, pictures) are placed into a dedicated folder.
+For separating different environments (local, docker testing, production), VITE variables were used.
 
 ##### Frontend Dependencies
 * **Tailwind**: css stilization of components and screens
