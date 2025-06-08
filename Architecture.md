@@ -1,5 +1,8 @@
 This page provides a high-level overview of the technical architecture behind the QR Restaurant System, covering backend, frontend, infrastructure, and communication layers.
 
+![image](https://github.com/user-attachments/assets/8db40134-246d-42dd-b78a-fd0d62499f79)
+
+
 ---
 
 #### **Frontend**
@@ -7,21 +10,23 @@ This page provides a high-level overview of the technical architecture behind th
 The frontend is built using **React** with **Vite** as the modern, fast build tool. It serves two user interfaces:
 - A **mobile-first guest interface**, accessed via QR code scanning without the need to log in.
 - A **desktop-optimized staff dashboard**, used by waiters and managers to monitor table status, manage orders, and receive notifications in real time.
+- Analytic is based on Nivo components, where data is fetched from corresponding API on backend.
 
-This separation allows the application to cater to both casual, anonymous users and authenticated staff with richer access.
+
 
 ---
 
 #### **Backend**
 
-The backend is developed in **ASP.NET Core (.NET 9)**, exposing a set of **RESTful APIs**. 
+The backend is developed in **ASP.NET Core (.NET 9)**, exposing a set of **RESTful APIs**, in addition to SignalR Hub per place. 
 It handles core business logic including:
 - Table state changes and QR validation
 - Order submission and approval
 - Session management for both guests and staff
 - Role-based access control using **JWT tokens**
+- Analytic calculation
+- Backoffice management of entities (employees, menu, products, tables...)
 
-![image](https://github.com/user-attachments/assets/c9869358-bb29-4747-bfb2-9c10e4117cb1)
 
 
 ##### Controllers
@@ -31,9 +36,12 @@ Each Controller and its endpoints have proper  `[Authorize]` attributes that ins
 Controllers are based mostly on database entities, with addition of:
 - notifications (table based, stored in redis)
 - auth (login / logout)
+- jwt management
+
+In addition, there are custom global middleware that map appropriate codes to service responses based on success or exception.
 
 #### Services
-Each entity has its own service - orders, tables, places, etc. with addition of support tables such as:
+Each data entity has its own service - orders, tables, places, etc. with addition of support tables such as:
 - guest sessions and group sessions (for binding "anonymous" guests to tables in real time)
 - validation service (business and cross entity concerns):
 	- does author have access to data from this entity? (place, orders, tables)
@@ -41,6 +49,7 @@ Each entity has its own service - orders, tables, places, etc. with addition of 
 	- existence of parent entity (business, place, table)
 - authorization and jwt service (handles roles and tokens)
 - notification service (communication with redis)
+- and many others.
 
 Services map given models from database into appropriate DTOs for controllers via Automapper tool, though it will be done manually in the future.
 
@@ -52,6 +61,8 @@ Annotation is done with attributes from which EF creates database schema.
 There is a Generic repository that implements basic features, such as add, delete, update and getall.
 Custom reads and joins is encouraged to be done with custom repositories that inherit from main one.
 
+### Utility and etc.
+Outside of "onion" architecture, there are additional classes for SignalR Hub communication.
 ---
 
 #### **Database**
@@ -59,18 +70,18 @@ Custom reads and joins is encouraged to be done with custom repositories that in
 The application uses **PostgreSQL** as the primary data store. It's accessed through **Entity Framework Core (EF Core)**, enabling strong typing and LINQ-based querying in the service layer. The schema includes models like `Tables`, `Orders`, `Staff`, `Guests`, and more, designed to reflect real-world relationships in the restaurant domain.
 
 
-![Untitled](https://github.com/user-attachments/assets/97a20d24-1e73-4197-8601-8edca0576ad6)
+![Untitled (1)](https://github.com/user-attachments/assets/9299feb1-07c7-42c5-8029-df5a340d2de6)
+
 
 ---
 
 #### **Cache & Realtime Communication**
 
-**Redis** is used as a lightweight in-memory cache and pub/sub mechanism. 
+**Redis** is used as a lightweight in-memory cache and pub/sub mechanism for semi-permanent data (notifications in this case). 
 It plays a central role in:
 - Managing pending table notifications (e.g. "Call waiter")
 - Enabling real-time staff alerts via **SignalR**, so staff instantly receive guest requests without polling
-
-Redis makes the system responsive and scalable while offloading short-lived data from the primary database.
+- Currently, notifications are saved as hashset per each table, which allows efficient fetching and altering of entries.
 
 ---
 
@@ -94,7 +105,13 @@ Local Deployment is handled using **Docker Compose**, which orchestrates the fro
 - Ensures consistency across environments
 - Makes onboarding new developers simple by providing a reproducible infrastructure
 
+![image](https://github.com/user-attachments/assets/ac1a686a-4176-4faf-9efc-34e22530fee8)
+
+
 In Production, we use dedicated GitHub action that applies migrations to database and deploys both frontend and backend containers from repository to Azure container services.
+
+![image](https://github.com/user-attachments/assets/2041c5bf-6a82-4194-82bb-d326e5bf12e9)
+
 
 ----
 
