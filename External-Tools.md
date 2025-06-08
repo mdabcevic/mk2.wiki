@@ -1,5 +1,10 @@
 This page is dedicated to listing and explaining commonly used tools during lifecycle of this solution.
 
+## Docker
+Docker was used to instantiate and use different components within this solution, Postgres and Redis being most important ones, but also to locally test frontend and backend images before requesting a Merge Review.
+
+![image](https://github.com/user-attachments/assets/59419528-e6f6-4266-b2e1-41ac12c694d6)
+
 ## Figma
 Figma was extensively used for designing the UI/UX layout of our solution.
 Content:
@@ -63,5 +68,10 @@ DAST tool used in GitHub Actions CI/CD pipeline that performs a spiderweb crawl 
 Alternative to SwaggerUI for auto-documenting API as well as testing it locally.
 
 https://github.com/user-attachments/assets/cfda0d12-c6de-4af5-a6b4-fa557ec9e5d1
+
+## PgAdmin
+Interface for communicating with different Postgres instances and executing SQL queries over them.
+
+![image](https://github.com/user-attachments/assets/7bc71917-4baf-4558-af8b-5a8ac528a598)
 
 
