@@ -139,15 +139,3 @@ In Production, we use dedicated GitHub action that applies migrations to databas
 
 ![image](https://github.com/user-attachments/assets/2041c5bf-6a82-4194-82bb-d326e5bf12e9)
 
-
-----
-
-#### Additional tools and resources
-- Figma: https://www.figma.com/design/9skQgT6qOISLZYrR51RInZ/Coffee?node-id=63-169&p=f&t=Km4OHyCgoWnb1KUA-0
-
-![image](https://github.com/user-attachments/assets/22ed49fa-c75e-42fd-88fc-6db190f706b3)
-
-- SonarCloud: https://sonarcloud.io/project/overview?id=mdabcevic_mk2
-
-![image](https://github.com/user-attachments/assets/7fa5ee42-c88b-4114-b86c-95433f8810ec)
-
