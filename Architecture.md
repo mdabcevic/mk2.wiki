@@ -40,19 +40,16 @@ It handles core business logic including:
 - Analytic calculation
 - Backoffice management of entities (employees, menu, products, tables...)
 
-### Backend Dependencies
-- **ASP.NET Core 9** – Web API Framework used to expose features to the frontend.
-- **Entity Framework Core 9** – ORM used for code-first approach of adjusting database, as well as communication with Postgres instances.
-- **Npgsql** – PostgreSQL Provider for EF
-- **AutoMapper** – DTO/entity mapping (Remark: about to be replaced with hand-written mappings.)
-- **BCrypt.Net** – Password hashing
-- **JWT + Microsoft.IdentityModel.Tokens** – Authentication (Custom roles and checking process was implemented)
-- **SignalR Core** – Real-time commumincations via Hub per each place, mostly for notifications about guest interactions.
-- **Redis (via StackExchange.Redis)** – Pub/Sub, caching the notifications per each table in case of retrospective fetching.
-- **Serilog + Sinks** – Structured logging to console only for now (Remark: Will be forwarded to ELK stack for detections and alerts)
-- **ScalarUI** – alternative to SwaggerUI and Swashbuckle for autodocumenting and testing the endpoints.
-
-
+```mermaid
+graph LR
+Frontend -->|HTTP| API
+API --> |DTO| Services
+Services --> |Models| Repositories
+Repositories --> |Queries| PostgreSQL
+Services --> |HTTP| Redis
+Services --> SignalR
+SignalR <--> |Web Socket| Frontend
+```
 
 ### Controllers
 The API is stateless and well-structured for potential expansion into a microservices architecture.
