@@ -65,3 +65,33 @@ Staff Dashboard
 
 ![Desktop - View Orders](https://github.com/user-attachments/assets/dcfe9cd5-cc65-4d1f-9362-e15637356adb)
 
+---
+
+## Full Guest Journey: Scan → Order → Pay
+
+```mermaid
+graph TD
+    QR[Scan QR Code] --> API
+    API --> Session[Validate and Start Guest Session]
+    Session --> Menu[Display Digital Menu]
+    Menu --> OrderItems[Select Items]
+    OrderItems --> OrderService[Submit Order]
+    OrderService --> Notify[Notify Staff via Redis/SignalR]
+    OrderService --> Status[Order Status Tracked]
+    Status --> Pay[Request Bill]
+    Pay --> Checkout[Cash or Card]
+```
+
+---
+
+## Manager/Admin Flow: Daily Operations
+
+```mermaid
+graph TD
+    Manager -->|Login| Dashboard
+    Dashboard --> StaffMgt[Manage Staff Roles]
+    Dashboard --> TableSetup[Configure Tables]
+    Dashboard --> Menus[Edit Menu Items]
+    Dashboard --> Analytics[View Table/Order Trends]
+    Dashboard --> Subscriptions[Manage Tier & Settings]
+```
