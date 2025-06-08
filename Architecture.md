@@ -12,6 +12,13 @@ The frontend is built using **React** with **Vite** as the modern, fast build to
 - A **desktop-optimized staff dashboard**, used by waiters and managers to monitor table status, manage orders, and receive notifications in real time.
 - Analytic is based on Nivo components, where data is fetched from corresponding API on backend.
 
+##### Frontend Dependencies
+* **Tailwind**: css stilization of components and screens
+* **i18n**: language translations
+* **Nivo components**: analytic components (heatmaps, barcharts, line graphs...)
+* **qrcode**: generation of QR codes (remark: likely to be enhanced with [QR stilization from here](https://qrcode.antfu.me/#generator).
+* **jspdf**: printing QR to PDF.
+
 
 
 ---
